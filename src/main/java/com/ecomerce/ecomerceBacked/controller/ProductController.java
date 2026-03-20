@@ -2,6 +2,7 @@ package com.ecomerce.ecomerceBacked.controller;
 
 import com.ecomerce.ecomerceBacked.model.Product;
 import com.ecomerce.ecomerceBacked.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class ProductController {
         return productService.getProductById(id);
     }
     @PostMapping
-    public  Product createProduct(@RequestBody Product product){
+    public  Product createProduct(@Valid @RequestBody Product product){
             return productService.createProduct(product);
     }
     @GetMapping("/category/{categoryId}")
