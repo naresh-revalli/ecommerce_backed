@@ -32,18 +32,13 @@ public class UserService {
     // ✅ NEW: Login Method
     public String login(String email, String password){
 
-        User user = userRepository.findByEmail(email);
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        if(user == null){
-            throw new RuntimeException("User not found");
-        }
-
-        // compare raw password with encrypted password
         if(!passwordEncoder.matches(password, user.getPassword())){
             throw new RuntimeException("Invalid password");
         }
 
-        // generate JWT token
         return jwtUtil.generateToken(email);
     }
 }
