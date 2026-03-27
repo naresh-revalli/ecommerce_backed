@@ -21,6 +21,27 @@ public class JwtUtil {
                 .setExpiration(new Date(System.currentTimeMillis()+1000 * 60 *60))
                 .signWith(getSignKey(), SignatureAlgorithm.HS256)
                 .compact();
+    }
 
+    public String extractEmail(String token){
+        return Jwts.parserBuilder()
+                .setSigningKey(getSignKey())
+                .build()
+                .parseClaimsJws(token)
+                .getBody()
+                .getSubject();
+    }
+
+    public boolean isTokenValid(String token){
+        try{
+            Jwts.parserBuilder()
+                    .setSigningKey(getSignKey())
+                    .build()
+                    .parseClaimsJws(token);
+            return true;
+        }catch (Exception e){
+            System.out.println("INVALID TOKEN: " + e.getMessage());
+            return false;
+        }
     }
 }
