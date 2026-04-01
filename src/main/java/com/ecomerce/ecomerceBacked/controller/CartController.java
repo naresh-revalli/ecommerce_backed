@@ -31,6 +31,7 @@ public class CartController {
         return cartService.getCartItems();
     }
 //  cart item id we have to mention here
+    //hell
     @DeleteMapping("/{id}")
     public void removeItem(@PathVariable Long id) {
         cartService.removeItem(id);
